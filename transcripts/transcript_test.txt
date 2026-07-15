@@ -1,0 +1,63 @@
+Project: Cloud Migration and AI Support Integration
+
+Meeting Date: June 16, 2026
+
+Attendees:
+
+* Ananya Sharma – Project Manager
+* Rahul Verma – Lead Backend Engineer
+* Priya Nair – DevOps Engineer
+* Arjun Mehta – Data Engineer
+* Neha Kapoor – Product Owner
+
+Ananya: Good morning, everyone. The objective of today's meeting is to review the progress of our cloud migration project and discuss the integration of the AI support assistant into the customer portal.
+
+Rahul: I'll start with the migration update. We have successfully migrated the authentication service and the customer profile service to the cloud environment. Both services are now running in production with no major issues reported over the last two weeks.
+
+Priya: From the infrastructure side, we've completed the Kubernetes cluster setup and configured automated backups. However, our monitoring dashboard is still incomplete because we are waiting for access credentials from the security team.
+
+Ananya: When do we expect those credentials?
+
+Priya: The security team committed to sharing them by Friday.
+
+Arjun: Regarding data migration, approximately 75 percent of the customer interaction data has been moved to the new data warehouse. The remaining data includes archived support tickets, which require additional transformation before migration.
+
+Neha: Will that affect the AI assistant timeline?
+
+Arjun: Potentially. The AI assistant relies on historical support data for retrieval and context generation. Without the archived tickets, the response quality may be limited during the initial rollout.
+
+Rahul: We can launch the assistant with the existing dataset and expand the knowledge base incrementally.
+
+Neha: That works from a product perspective, provided we clearly communicate the limitations to customers.
+
+Ananya: Agreed. Let's target a phased rollout instead of waiting for complete migration.
+
+Priya: We should also discuss cost optimization. Our cloud expenses for the testing environment increased by approximately 18 percent this month due to unused compute instances.
+
+Rahul: I reviewed the logs yesterday. Several instances were left running after performance testing.
+
+Ananya: Can we automate the shutdown process?
+
+Priya: Yes. I'll configure scheduled shutdown policies and send a cost report by next Wednesday.
+
+Neha: Another point is user feedback collection. We need analytics in place before launch so we can measure adoption and identify gaps in AI responses.
+
+Rahul: We can integrate feedback buttons directly into the chat interface.
+
+Arjun: I'll ensure the analytics events are captured in the data pipeline.
+
+Ananya: Excellent. Let's summarize the next steps.
+
+Ananya: Priya will coordinate with the security team and configure automated shutdown policies. Rahul will integrate feedback collection into the chat interface. Arjun will complete the migration of archived support tickets and implement analytics tracking. Neha will prepare customer communication for the phased rollout.
+
+Neha: What is the target date for the initial release?
+
+Ananya: Let's aim for July 15, assuming the remaining data migration is completed by July 8.
+
+Rahul: That timeline is achievable from the engineering side.
+
+Priya: No concerns from infrastructure.
+
+Arjun: Data migration should be complete by then.
+
+Ananya: Great. We'll review progress again next Monday at 10 a.m. Thank you, everyone.

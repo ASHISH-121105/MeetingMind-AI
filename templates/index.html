@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetingMindAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="header-content">
+                <h1>MeetingMind<span>AI</span></h1>
+                <p>Transform your unstructured meeting data into polished transcripts and instant MoM.</p>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">🌓 Mode</button>
+        </header>
+
+        <div class="grid-dual">
+
+            <div class="card 3d-card">
+                <div class="card-icon text-gradient">🎤</div>
+                <h2>Audio Intelligence</h2>
+                <p class="card-subtitle">Upload meeting recordings to auto-transcribe and extract key summaries.</p>
+
+                <form id="audioForm" action="/process" method="POST" enctype="multipart/form-data">
+                    <div class="drop-zone" id="audioDropZone">
+                        <div class="drop-zone-content">
+                            <span class="drop-icon">📁</span>
+                            <p class="main-text">Drag & drop meeting audio</p>
+                            <p class="sub-text">or <span class="highlight">browse files</span></p>
+                        </div>
+                        <input type="file" name="file" id="audioFileInput" accept="audio/*" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">🚀 Process Audio</button>
+                </form>
+            </div>
+
+            <div class="card 3d-card">
+                <div class="card-icon text-gradient">📝</div>
+                <h2>Document Intelligence</h2>
+                <p class="card-subtitle">Already have a raw transcript text? Drop it here to instantly generate minutes.
+                </p>
+
+                <form id="textForm" action="/process" method="POST" enctype="multipart/form-data">
+                    <div class="drop-zone" id="textDropZone">
+                        <div class="drop-zone-content">
+                            <span class="drop-icon">📄</span>
+                            <p class="main-text">Drag & drop transcript text</p>
+                            <p class="sub-text">or <span class="highlight">browse files</span></p>
+                        </div>
+                        <input type="file" name="file" id="textFileInput" accept=".txt" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary">⚡ Generate MoM</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loader-box">
+                <div class="spinner"></div>
+                <h3>Analyzing Content</h3>
+                <p>AI is parsing records, structuring syntax, and formatting output...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Theme Toggle Logic
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        }
+
+        // Apply saved theme on load
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        // Global Loading Show function
+        function showLoading() {
+            document.getElementById("loadingOverlay").classList.remove("hidden");
+        }
+
+        document.getElementById("audioForm").addEventListener("submit", showLoading);
+        document.getElementById("textForm").addEventListener("submit", showLoading);
+
+        // Setup Drag & Drop Handlers for dynamic zones
+        function setupDropZone(zoneId, inputId) {
+            const dropZone = document.getElementById(zoneId);
+            const fileInput = document.getElementById(inputId);
+
+            // Prevent double-triggering file explorer window
+            dropZone.addEventListener("click", (e) => {
+                if (e.target !== fileInput) {
+                    fileInput.click();
+                }
+            });
+
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                dropZone.classList.add("hover");
+            });
+
+            ["dragleave", "drop"].forEach(event => {
+                dropZone.addEventListener(event, () => dropZone.classList.remove("hover"));
+            });
+
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    updateFileStatus(dropZone, fileInput.files[0].name);
+                }
+            });
+
+            // Triggered when file selection occurs via file explorer
+            fileInput.addEventListener("change", () => {
+                if (fileInput.files.length) {
+                    updateFileStatus(dropZone, fileInput.files[0].name);
+                }
+            });
+
+            // FIX: Clear the file input path cache every single time the explorer closes
+            // This tricks the browser into seeing every selection as brand new, even for duplicate files
+            fileInput.addEventListener("click", (e) => {
+                e.target.value = '';
+            });
+        }
+
+        // Helper function to dynamically visually render uploaded file state
+        function updateFileStatus(dropZoneElement, filename) {
+            const mainText = dropZoneElement.querySelector(".main-text");
+            const subText = dropZoneElement.querySelector(".sub-text");
+            const icon = dropZoneElement.querySelector(".drop-icon");
+
+            // Swap out texts to confirm successful system upload stage
+            mainText.textContent = "📄 " + filename;
+            mainText.style.color = "var(--accent, #3b82f6)";
+            mainText.style.fontWeight = "600";
+
+            if (subText) {
+                subText.innerHTML = "File ready! Click or drag to <span class='highlight'>replace</span>";
+            }
+            if (icon) {
+                icon.textContent = "✅";
+            }
+
+            // Brief border accent animation flash
+            dropZoneElement.style.borderColor = "var(--accent, #3b82f6)";
+        }
+
+        // Initialize both upload target zones cleanly
+        setupDropZone("audioDropZone", "audioFileInput");
+        setupDropZone("textDropZone", "textFileInput");
+    </script>
+
+</body>
+
+</html>

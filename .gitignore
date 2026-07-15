@@ -1,0 +1,15 @@
+# Environments
+venv/
+.env
+
+# AI Models (Too large for GitHub)
+models/
+
+# Application Data
+outputs/
+uploads/
+__pycache__/
+*.pyc
+
+# OS Files
+.DS_Store

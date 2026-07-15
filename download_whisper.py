@@ -1,0 +1,10 @@
+from faster_whisper import WhisperModel
+
+model = WhisperModel(
+    "base",
+    device="cpu",
+    compute_type="int8",
+    download_root="./models/whisper"
+)
+
+print("Whisper model downloaded successfully.")
